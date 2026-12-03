@@ -1,0 +1,120 @@
+html,
+body {
+  margin: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+/* Отступ оставляет место для тени и пунктира в режиме перемещения. */
+body {
+  padding: 34px;
+}
+
+#card {
+  margin: 0;
+}
+
+/* В режиме перемещения виджет можно таскать за любую точку. */
+body.edit #card {
+  -webkit-app-region: drag;
+  cursor: grab;
+  outline: 1px dashed color-mix(in srgb, var(--accent) 65%, transparent);
+  outline-offset: 6px;
+  animation: edit-glow 2s ease-in-out infinite;
+}
+
+body.edit #card:active {
+  cursor: grabbing;
+}
+
+@keyframes edit-glow {
+  0%, 100% { outline-color: color-mix(in srgb, var(--accent) 65%, transparent); }
+  50%      { outline-color: color-mix(in srgb, var(--accent) 25%, transparent); }
+}
+
+/* Пока оверлей «заблокирован», он не перехватывает курсор. */
+body:not(.edit) #card {
+  cursor: default;
+}
+
+/* --------------------------------------------------------- запуск приложения */
+
+/* Карточка «разворачивается» из правого верхнего угла. */
+body.launching #card {
+  animation: overlay-unfold 0.62s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-origin: 100% 0;
+}
+
+@keyframes overlay-unfold {
+  0% {
+    opacity: 0;
+    transform: perspective(760px) rotateX(-16deg) translateY(-14px) scale(0.82);
+    filter: blur(7px);
+  }
+  55% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+/* Строки появляются каскадом, одна за другой. */
+body.launching #card .p-head,
+body.launching #card .p-empty,
+body.launching #card .p-ring,
+body.launching #card .p-line,
+body.launching #card .p-bar-row,
+body.launching #card .p-chip,
+body.launching #card .p-pct {
+  animation: overlay-item 0.46s cubic-bezier(0.22, 0.8, 0.24, 1) both;
+  animation-delay: calc(0.16s + var(--launch-i, 0) * 0.055s);
+}
+
+body.launching #card .p-head { --launch-i: -2; }
+
+@keyframes overlay-item {
+  from { opacity: 0; transform: translateY(9px) scale(0.96); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Номер элемента в каскаде. */
+body.launching .p-rings > :nth-child(1),
+body.launching .p-percents > :nth-child(1),
+body.launching .p-lines > :nth-child(1),
+body.launching .p-bars > :nth-child(1),
+body.launching .p-compact > :nth-child(1) { --launch-i: 0; }
+body.launching .p-rings > :nth-child(2),
+body.launching .p-percents > :nth-child(2),
+body.launching .p-lines > :nth-child(2),
+body.launching .p-bars > :nth-child(2),
+body.launching .p-compact > :nth-child(2) { --launch-i: 1; }
+body.launching .p-rings > :nth-child(3),
+body.launching .p-percents > :nth-child(3),
+body.launching .p-lines > :nth-child(3),
+body.launching .p-bars > :nth-child(3),
+body.launching .p-compact > :nth-child(3) { --launch-i: 2; }
+body.launching .p-lines > :nth-child(4),
+body.launching .p-bars > :nth-child(4),
+body.launching .p-compact > :nth-child(4) { --launch-i: 3; }
+body.launching .p-lines > :nth-child(5),
+body.launching .p-bars > :nth-child(5),
+body.launching .p-compact > :nth-child(5) { --launch-i: 4; }
+body.launching .p-bars > :nth-child(6),
+body.launching .p-compact > :nth-child(6) { --launch-i: 5; }
+
+@media (prefers-reduced-motion: reduce) {
+  body.launching #card,
+  body.launching #card .p-head,
+  body.launching #card .p-empty,
+  body.launching #card .p-ring,
+  body.launching #card .p-line,
+  body.launching #card .p-bar-row,
+  body.launching #card .p-chip,
+  body.launching #card .p-pct {
+    animation: none;
+  }
+}

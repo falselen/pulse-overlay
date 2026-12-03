@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:;"
+    />
+    <title>Pulse — настройки</title>
+    <link rel="stylesheet" href="widget.css" />
+    <link rel="stylesheet" href="settings.css" />
+  </head>
+  <body class="booting">
+    <header class="titlebar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-name">Pulse</span>
+        <span class="brand-sub">показатели поверх всех окон</span>
+      </div>
+      <div class="titlebar-hint">Ctrl + Alt + O — перемещение</div>
+    </header>
+
+    <div class="app">
+      <nav class="sidebar" aria-label="Разделы настроек">
+        <button class="nav-item active" data-section="data">
+          <span class="nav-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 6h10M4 12h16M4 18h7" /></svg>
+          </span>
+          Данные
+        </button>
+        <button class="nav-item" data-section="view">
+          <span class="nav-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" /><path d="M12 12v-7" /></svg>
+          </span>
+          Вид
+        </button>
+        <button class="nav-item" data-section="theme">
+          <span class="nav-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h2a2 2 0 0 0 0-4h-1a2 2 0 0 1 0-4h4a4 4 0 0 0 0-8h-5Z" /></svg>
+          </span>
+          Тема
+        </button>
+        <button class="nav-item" data-section="window">
+          <span class="nav-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2" /><path d="M4 9h16" /></svg>
+          </span>
+          Окно
+        </button>
+
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-tip">
+          <strong>Подсказки</strong>
+          <span>Ctrl+Alt+O — двигать</span>
+          <span>Ctrl+Alt+H — скрыть</span>
+          <span>Ctrl+Alt+S — настройки</span>
+        </div>
+      </nav>
+
+      <main class="content">
+        <section class="section active" id="section-data">
+          <header class="section-head">
+            <h2>Данные на экране</h2>
+            <p>Выберите, что показывать в плавающем виджете. Набор можно менять в любой момент.</p>
+          </header>
+          <div class="metric-grid" id="metric-grid"></div>
+          <div class="note">
+            Некоторые датчики (например, загрузка видеокарты) доступны не на всех системах —
+            тогда вместо значений будет прочерк.
+          </div>
+        </section>
+
+        <section class="section" id="section-view">
+          <header class="section-head">
+            <h2>Вид и прозрачность</h2>
+            <p>Форма подачи, масштаб и частота обновления.</p>
+          </header>
+
+          <div class="field">
+            <label class="field-label">Стиль отображения</label>
+            <div class="segmented" id="view-seg" role="tablist">
+              <button data-view="rings" role="tab">
+                <svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="6" /><circle cx="17" cy="12" r="3.4" /></svg>
+                Кольца
+              </button>
+              <button data-view="percent" role="tab">
+                <span class="seg-glyph">%</span>
+                Проценты
+              </button>
+              <button data-view="bars" role="tab">
+                <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h11M4 17h7" /></svg>
+                Полосы
+              </button>
+              <button data-view="compact" role="tab">
+                <svg viewBox="0 0 24 24"><rect x="4" y="9" width="7" height="6" rx="2" /><rect x="13" y="9" width="7" height="6" rx="2" /></svg>
+                Компакт
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="opacity">Прозрачность подложки</label>
+              <span class="value-badge" id="opacity-val">92%</span>
+            </div>
+            <input class="range" type="range" id="opacity" min="30" max="100" step="1" value="92" />
+          </div>
+
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="scale">Масштаб</label>
+              <span class="value-badge" id="scale-val">100%</span>
+            </div>
+            <input class="range" type="range" id="scale" min="70" max="160" step="5" value="100" />
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="refresh">Частота обновления</label>
+            <select class="select" id="refresh">
+              <option value="500">2 раза в секунду</option>
+              <option value="1000">Каждую секунду</option>
+              <option value="2000">Каждые 2 секунды</option>
+              <option value="3000">Каждые 3 секунды</option>
+              <option value="5000">Каждые 5 секунд</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="switch-row">
+              <span>
+                <span class="switch-title">Заголовок виджета</span>
+                <span class="switch-desc">Небольшая подпись сверху</span>
+              </span>
+              <input type="checkbox" id="show-header" class="switch" />
+            </label>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="header-text">Текст заголовка</label>
+            <input class="text-input" id="header-text" maxlength="24" value="PULSE" />
+          </div>
+
+          <div class="field-group-title">Оформление</div>
+
+          <div class="field stacked">
+            <label class="switch-row">
+              <span>
+                <span class="switch-title">Тень под виджетом</span>
+                <span class="switch-desc">Объёмная тень вокруг подложки</span>
+              </span>
+              <input type="checkbox" id="shadow" class="switch" />
+            </label>
+            <label class="switch-row">
+              <span>
+                <span class="switch-title">Рамка</span>
+                <span class="switch-desc">Тонкий контур по краю виджета</span>
+              </span>
+              <input type="checkbox" id="border" class="switch" />
+            </label>
+            <label class="switch-row">
+              <span>
+                <span class="switch-title">Свечение акцента</span>
+                <span class="switch-desc">Подсветка колец и индикатора</span>
+              </span>
+              <input type="checkbox" id="glow" class="switch" />
+            </label>
+          </div>
+
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="radius">Скругление углов</label>
+              <span class="value-badge" id="radius-val">20px</span>
+            </div>
+            <input class="range" type="range" id="radius" min="0" max="28" step="1" value="20" />
+          </div>
+
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="accent-override">Свой цвет акцента</label>
+              <span class="value-badge" id="accent-value">из темы</span>
+            </div>
+            <div class="accent-row">
+              <input type="color" id="accent-override" class="color-input" value="#7aa2f7" />
+              <button class="btn btn-ghost" id="accent-clear">Вернуть из темы</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="section-theme">
+          <header class="section-head">
+            <h2>Тема</h2>
+            <p>Готовые палитры или собственная — цвета можно подобрать вручную.</p>
+          </header>
+          <div class="theme-grid" id="theme-grid"></div>
+          <button class="btn btn-ghost btn-new-theme" id="btn-new-theme">
+            <span class="plus">+</span> Создать свою тему
+          </button>
+        </section>
+
+        <section class="section" id="section-window">
+          <header class="section-head">
+            <h2>Окно и поведение</h2>
+            <p>Где живёт виджет, как реагирует на мышь и когда запускается.</p>
+          </header>
+
+          <div class="field">
+            <label class="field-label">Положение на экране</label>
+            <div class="place-grid" id="place-grid">
+              <button data-place="top-left" title="Слева сверху">↖</button>
+              <button data-place="top-right" title="Справа сверху">↗</button>
+              <button data-place="center" title="По центру">◎</button>
+              <button data-place="bottom-left" title="Слева снизу">↙</button>
+              <button data-place="bottom-right" title="Справа снизу">↘</button>
+            </div>
+            <p class="field-hint">Или включите перемещение и перетащите виджет мышью.</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="display-select">Экран</label>
+            <select class="select" id="display-select"></select>
+          </div>
+
+          <div class="field stacked">
+            <label class="switch-row">
+              <span>
+                <span class="switch-title">Пропускать клики сквозь оверлей</span>
+                <span class="switch-desc">Виджет не мешает работать в других окнах</span>
+              </span>
+              <input type="checkbox" id="click-through" class="switch" />
+            </label>
+            <label class="switch-row">
+              <span>
+                <span class="switch-title">Поверх всех окон</span>
+                <span class="switch-desc">Включая полноэкранные приложения</span>
+              </span>
+              <input type="checkbox" id="always-on-top" class="switch" />
+            </label>
+            <label class="switch-row">
+              <span>
+                <span class="switch-title">Прятать из скриншотов</span>
+                <span class="switch-desc">Виджет не попадёт на запись экрана</span>
+              </span>
+              <input type="checkbox" id="content-protection" class="switch" />
+            </label>
+            <label class="switch-row">
+              <span>
+                <span class="switch-title">Запускать при входе в систему</span>
+                <span class="switch-desc">Автозапуск приложения</span>
+              </span>
+              <input type="checkbox" id="autostart" class="switch" />
+            </label>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Действия</label>
+            <div class="actions">
+              <button class="btn" id="btn-edit-mode">Разблокировать перемещение</button>
+              <button class="btn" id="btn-hide">Скрыть оверлей</button>
+              <button class="btn btn-danger" id="btn-reset">Сбросить настройки</button>
+              <button class="btn btn-danger" id="btn-quit">Выйти</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <aside class="preview">
+        <div class="preview-head">
+          <span>Предпросмотр</span>
+          <span class="live-badge"><i></i> live</span>
+        </div>
+        <div class="preview-stage" id="preview-stage">
+          <div id="preview-card"></div>
+        </div>
+        <p class="preview-hint">Изменения сразу применяются к оверлею на рабочем столе.</p>
+        <button class="btn btn-wide" id="btn-lock">Разблокировать перемещение</button>
+      </aside>
+    </div>
+
+    <div class="modal" id="theme-modal" hidden>
+      <div class="modal-backdrop" data-close="1"></div>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="theme-modal-title">
+        <header class="modal-head">
+          <h3 id="theme-modal-title">Своя тема</h3>
+          <button class="icon-btn" id="theme-cancel" title="Закрыть">✕</button>
+        </header>
+
+        <div class="theme-editor">
+          <div class="editor-preview" id="draft-preview">
+            <div class="draft-card">
+              <div class="draft-title">PULSE</div>
+              <div class="draft-value">42<span>%</span></div>
+              <div class="draft-bar"><i></i></div>
+            </div>
+          </div>
+
+          <div class="editor-fields">
+            <label class="field">
+              <span class="field-label">Название</span>
+              <input class="text-input" id="theme-name" maxlength="28" value="Моя тема" />
+            </label>
+            <div class="color-grid" id="theme-colors"></div>
+          </div>
+        </div>
+
+        <footer class="modal-foot">
+          <button class="btn btn-ghost" id="theme-cancel-2">Отмена</button>
+          <button class="btn btn-primary" id="theme-save">Сохранить тему</button>
+        </footer>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="settings.js"></script>
+  </body>
+</html>

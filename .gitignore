@@ -1,0 +1,29 @@
+# Зависимости
+node_modules/
+
+# Сборка и артефакты
+dist/
+out/
+release/
+build/
+
+# Локальные настройки и секреты
+.env
+.env.*
+*.local
+
+# Логи
+*.log
+npm-debug.log*
+
+# Ярлыки Windows содержат абсолютные пути
+*.lnk
+
+# Системный мусор
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Редакторы
+.vscode/
+.idea/
