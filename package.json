@@ -4,8 +4,16 @@
   "private": true,
   "description": "Pulse — плавающий оверлей с показателями системы",
   "main": "main.js",
-  "author": "",
+  "author": "falselen",
   "license": "MIT",
+  "homepage": "https://github.com/falselen/pulse-overlay#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/falselen/pulse-overlay.git"
+  },
+  "bugs": {
+    "url": "https://github.com/falselen/pulse-overlay/issues"
+  },
   "scripts": {
     "start": "electron .",
     "smoke": "electron . --smoke",
